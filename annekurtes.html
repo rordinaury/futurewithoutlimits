@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Future Without Limits</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Montserrat:wght@500;700&family=Roboto:wght@300;400&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+    :root{--primary:#ff6b6b;--secondary:#4ecdc4;--accent:#45b7d1;--purple:#9b5de5;--yellow:#fee440;--pink:#f15bb5;--dark:#1a1a2e;--light:#f8f9fa;}
+    body{background:linear-gradient(135deg,#fce4ec 0%,#e8f4fd 100%);color:var(--dark);line-height:1.6;overflow-x:hidden;}
+
+    /* Navbar */
+    .navbar{position:fixed;top:0;width:100%;background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);z-index:1000;box-shadow:0 5px 20px rgba(0,0,0,0.1);transition:all .3s;}
+    .nav-container{max-width:1200px;margin:0 auto;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;}
+    .nav-logo{display:flex;align-items:center;gap:10px;}
+    .nav-logo h1{font-size:1.8rem;background:linear-gradient(45deg,var(--primary),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700;}
+    .nav-menu{display:flex;list-style:none;gap:2rem;}
+    .nav-menu a{text-decoration:none;color:var(--dark);font-weight:500;position:relative;}
+    .nav-menu a:hover{color:var(--primary);}
+    .nav-menu a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:3px;background:var(--primary);transition:width .3s;}
+    .nav-menu a:hover::after{width:100%;}
+
+    /* Hero Section - Improved Color Theme */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 1rem;
+      overflow: hidden;
+      color: #fff;
+      z-index: 0;
+    }
+    /* Animated gradient background - Now matches site palette */
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(270deg, var(--pink), var(--purple), var(--pink), var(--purple));
+      background-size: 600% 600%;
+      animation: gradientShift 15s ease infinite;
+      z-index: 0;
+      filter: brightness(0.8); /* Slightly brighter for cohesion */
+      border-radius: 0;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    /* Hero background image - Reduced opacity for better blend */
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url("masarapna2.jpg") center/cover no-repeat;
+      opacity: 0.2; /* Lower opacity to let site gradient show through */
+      z-index: 1;
+      animation: zoomInOut 20s ease-in-out infinite;
+    }
+    @keyframes zoomInOut {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    /* Dark overlay - Lighter for site integration */
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.4); /* Reduced darkness */
+      z-index: 2;
+    }
+    /* Hero content */
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 800px;
+      padding: 0 1rem;
+      animation: heroFloat 3s ease-in-out infinite alternate;
+    }
+    @keyframes heroFloat {
+      from { transform: translateY(0); }
+      to { transform: translateY(-10px); }
+    }
+    .hero-title {
+      font-size: 4rem;
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      background: linear-gradient(45deg, var(--pink), var(--purple), var(--pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 15px rgba(241, 91, 181, 0.5); /* Matches --pink */
+      margin-bottom: 1rem;
+      animation: titlePulse 2s ease-in-out infinite alternate;
+    }
+    @keyframes titlePulse {
+      from { opacity: 1; }
+      to { opacity: 0.9; text-shadow: 0 0 20px rgba(155, 93, 229, 0.7); } /* Matches --purple */
+    }
+    .hero-slogan {
+      font-size: 1.5rem;
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.5;
+      text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+    .cta-btn {
+      padding: 1rem 2.5rem;
+      font-size: 1.1rem;
+      border-radius: 50px;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      animation: buttonFloat 2s ease-in-out infinite alternate;
+    }
+    @keyframes buttonFloat {
+      from { transform: translateY(0); }
+      to { transform: translateY(-5px); }
+    }
+    .primary {
+      background: linear-gradient(45deg, var(--pink), var(--purple));
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(155, 93, 229, 0.4);
+    }
+    .primary:hover {
+      transform: translateY(-5px) scale(1.1);
+      box-shadow: 0 10px 30px rgba(155, 93, 229, 0.6);
+    }
+    .secondary {
+      background: transparent;
+      color: var(--purple);
+      border: 2px solid var(--purple);
+    }
+    .secondary:hover {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    /* Sections */
+    .section{padding:5rem 2rem;}
+    .section-container{max-width:1200px;margin:0 auto;padding:0 1rem;}
+    .section-title{font-size:2.5rem;text-align:center;margin-bottom:3rem;color:var(--primary);position:relative;font-family:'Open Sans', sans-serif;font-weight:700;}
+    .section-title::after{content:'';position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);width:100px;height:4px;background:var(--secondary);border-radius:2px;}
+
+    /* Image Section (Unchanged) */
+    .image-section {
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+      padding: 0;
+      text-align: center;
+      overflow: hidden;
+    }
+    .image-container {
+      display: block;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+    .image-section img {
+      width: 100%;
+      height: auto;
+      max-height: 100vh;
+      object-fit: contain;
+      display: block;
+    }
+    @media (max-width: 768px) {
+      .image-section img {
+        max-height: 80vh;
+      }
+    }
+
+    /* Introduction Section (Unchanged) */
+    .introduction-section {
+      background: linear-gradient(135deg, #fce4ec 0%, #e8f4fd 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .introduction-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f8bbd9' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+      animation: sparkle 20s linear infinite;
+    }
+    @keyframes sparkle {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(60px, 60px); }
+    }
+    .introduction-section .section-title {
+      color: var(--accent);
+      position: relative;
+      z-index: 2;
+    }
+    .introduction-section p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 0 auto 2rem;
+      color: var(--dark);
+      position: relative;
+      z-index: 2;
+    }
+    .intro-icons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+    .intro-icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 15px;
+      transition: transform 0.3s ease;
+      animation: fadeInUp 1s ease-out forwards;
+    }
+    .intro-icon i {
+      font-size: 2.5rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .intro-icon p {
+      font-size: 0.9rem;
+      color: var(--dark);
+      margin: 0;
+    }
+    .intro-icon:hover {
+      transform: translateY(-5px);
+    }
+    .intro-icon:nth-child(1) { animation-delay: 0.1s; }
+    .intro-icon:nth-child(2) { animation-delay: 0.2s; }
+    .intro-icon:nth-child(3) { animation-delay: 0.3s; }
+    .intro-icon:nth-child(4) { animation-delay: 0.4s; }
+
+    /* Objectives Section - Improved Background */
+    .objectives-section{background:linear-gradient(135deg, var(--light) 0%, #f3e5f5 100%);}
+    .objectives-section::before { /* Added subtle pattern for cohesion */
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f8bbd9' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+      pointer-events: none;
+    }
+    .objectives-section .section-title,
+    .objectives-section h3,
+    .objectives-section p {
+      font-family: 'Open Sans', sans-serif;
+      color: #2c3e50;
+    }
+    .objectives-section .section-title {
+      font-weight: 700;
+    }
+    .objectives-section h3 {
+      font-weight: 600;
+    }
+    .objectives-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;}
+    .objective-card{background:linear-gradient(135deg,#f8f9fa 0%,#f3e5f5 100%);padding:2rem;border-radius:20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.1);transition:all .3s;position:relative;overflow:hidden;animation: fadeInUp 0.8s ease-out;}
+    .objective-card .card-icon {font-size: 3rem; color: var(--primary); margin-bottom: 1rem;}
+
+    /* Statistics Section (Unchanged) */
+    .statistics-section{background:linear-gradient(135deg,#9b5de5 0%,#f15bb5 100%);color:#fff;}
+    .statistics-section .section-title,
+    .statistics-section p {      font-family: 'Open Sans', sans-serif;
+      color: #34495e; /* Darker blue-gray for contrast on gradient */
+    }
+    .statistics-section .section-title {
+      color: #fff; /* Keep title white for visibility */
+      font-weight: 700;
+    }
+    .stats-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;}
+    .stat-item{background:rgba(255,255,255,.1);backdrop-filter:blur(10px);padding:2rem;border-radius:15px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.1);transition:all .3s;}
+    .stat-number{font-size:2.5rem;font-weight:700;margin-bottom:1rem;color:var(--yellow);}
+
+    /* Story Section - Improved Fonts and Theme Alignment */
+    #stories {
+      background: linear-gradient(135deg, #fce4ec 0%, #e8f4fd 100%);
+    }
+    #stories .section-title {
+      color: var(--pink);
+      font-family: 'Open Sans', sans-serif; /* Aligned with site fonts */
+      font-weight: 700;
+    }
+    #stories .lead {
+      font-family: 'Open Sans', sans-serif; /* Added for lead text */
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: var(--dark);
+      margin-bottom: 2rem;
+    }
+    .story-teaser-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:1rem;}
+    .story-teaser-card{height:300px;border-radius:12px;overflow:hidden;position:relative;cursor:pointer;background:linear-gradient(180deg,#11182705,#11182705);box-shadow:0 14px 30px rgba(2,6,23,.06);transition:transform .45s, box-shadow .45s;}
+    .story-teaser-card img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .9s cubic-bezier(.2,.9,.2,1);}
+    .story-teaser-card:hover{transform:translateY(-8px);box-shadow:0 26px 45px rgba(2,6,23,.08);}
+    .story-teaser-overlay{position:absolute;left:0;right:0;bottom:0;padding:1rem;background:linear-gradient(180deg, rgba(0,0,0,0) 10%, rgba(0,0,0,0.55)); color:#fff}
+    .story-teaser-overlay h3{font-size:1.05rem;margin-bottom:.15rem;}
+
+    /* Video Section - Enhanced for Eye-Catching Design */
+    .video-section {
+      background: radial-gradient(circle at center, var(--purple) 0%, var(--pink) 100%); /* Dynamic radial gradient */
+      text-align: center;
+      padding: 4rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .video-section::before { /* Added floating icons for visual interest */
+      content: "";
+      position: absolute;
+      top: -50%; left: -50%; width: 200%; height: 200%;
+      background: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='10' cy='10' r='2' fill='%23fff' fill-opacity='0.1'/%3E%3C/svg%3E") repeat;
+      animation: sparkle 20s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .video-section .section-title {
+      color: #fff;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+    .video-container {
+      max-width: 1080px;
+      margin: 0 auto 3rem; /* Added space below */
+      position: relative;
+      padding-bottom: 56.25%; /* 16:9 aspect ratio */
+      height: 0;
+      border-radius: 20px; /* Curved border */
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3); /* Glowing border effect */
+      border: 3px solid rgba(255,255,255,0.2); /* Decorative border */
+      position: relative;
+      z-index: 2;
+    }
+    .video-container video {
+      position:      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 18px; /* Inner curve */
+      object-fit: cover;
+    }
+    /* New Video Info Section */
+    .video-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .video-info-card {
+      background: rgba(255,255,255,0.9);
+      padding: 1.5rem;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s ease;
+      font-family: 'Open Sans', sans-serif;
+    }
+    .video-info-card:hover {
+      transform: translateY(-5px);
+    }
+    .video-info-card h3 {
+      color: var(--pink);
+      margin-bottom: 0.5rem;
+    }
+    .video-info-card p {
+      color: var(--dark);
+      line-height: 1.5;
+    }
+
+    /* Students Section - Improved Color Matching */
+    .students-section {
+      min-height: 50vh;
+      background: linear-gradient(135deg, var(--light) 0%, #fce4ec 100%); /* Fixed and matched to site palette */
+      background-color: #f8f9fa; /* Fallback */
+      position: relative;
+    }
+    .students-section .section-title,
+    .students-section h3,
+    .students-section p {
+      font-family: 'Open Sans', sans-serif;
+      color: #2c3e50;
+    }
+    .students-section::after { /* Optional dark overlay for better text readability on image */
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.1); /* Subtle tint */
+      z-index: 1;
+    }
+    .student-navigation {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        position: relative;
+        z-index: 2;
+    }
+    #prev-btn, #next-btn {
+        padding: 1rem 1.5rem;
+        background: linear-gradient(45deg, var(--pink), var(--purple));
+        color: white;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    #prev-btn:hover:not(:disabled), #next-btn:hover:not(:disabled) {
+        background: linear-gradient(45deg, var(--purple), var(--pink));
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    #prev-btn:disabled, #next-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+    }
+    .student-quotes {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        position: relative;
+        z-index: 2;
+    }
+    .student-card {
+        background: linear-gradient(135deg, #f8f9fa 0%, #fce4ec 100%);
+        padding: 2rem;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        display: none;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .student-card.active {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+        animation: fadeIn 0.5s ease-out;
+    }
+    .student-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+    .student-info {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+    .student-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 3px solid var(--pink);
+    }
+    .student-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .student-details h3 {
+        color: var(--pink); /* Accent with site primary */
+        margin-bottom: 0.2rem;
+    }
+    .student-details p {
+        color: #777;
+        font-size: 0.9rem;
+    }
+    .student-quote {
+        font-style: italic;
+        color: #555;
+        border-left: 3px solid var(--pink);
+        padding-left: 1rem;
+        margin-top: 1rem;
+    }
+
+    /* Reflection Section (Unchanged) */
+    .reflection-section {
+      background: linear-gradient(135deg, #fce4ec 0%, #e8f4fd 100%);
+      text-align: center;
+      padding: 5rem 2rem;
+    }
+    .reflection-section .section-title {
+      color: var(--pink);
+      margin-bottom: 2rem;
+    }
+    .reflection-prompt {
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+      color: var(--dark);
+      font-style: italic;
+    }
+    .reflection-input-container {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+    .reflection-input {
+      padding: 1rem;
+      border: none;
+      border-radius: 20px;
+      min-width: 300px;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--dark);
+    }
+    .reflection-btn {
+      padding: 1rem 2rem;
+      background: linear-gradient(45deg, var(--pink), var(--purple));
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .reflection-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(155, 93, 229, 0.4);
+    }
+    .wall-of-dreams {
+      position: relative;
+      height: 400px;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f0f0f0' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 2rem;
+    }
+    .sticky-note {
+      position: absolute;
+      width: 150px;
+      height: 100px;
+      background: linear-gradient(135deg, #fce4ec, #f8bbd9);
+      border: 2px solid #f15bb5;
+      border-radius: 10px;
+      padding: 1rem;
+      font-size: 0.8rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      animation: float 6s ease-in-out infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .sticky-note:nth-child(odd) { animation-delay: 0s; }
+    .sticky-note:nth-child(even) { animation-delay: 3s; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+
+    /* Gallery Section - Enhanced Eye-Catching Cards */
+    .gallery-section {
+      background: linear-gradient(135deg, #fce4ec 0%, #e8f4fd 100%);
+      text-align: center;
+    }
+    .gallery-section .section-title {
+      color: var(--pink);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .gallery-card {
+      position: relative;
+      height: 320px; /* Slightly taller for impact */
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      animation: pulse 2s ease-in-out infinite alternate; /* Subtle pulse on images */
+    }
+    @keyframes pulse {
+      from { box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+      to { box-shadow: 0 12px 35px rgba(0,0,0,0.15); }
+    }
+    .gallery-card:hover {
+      transform: translateY(-10px) rotate(1deg); /* Added slight rotate for dynamism */
+      box-shadow: 0 20px 50px rgba(241,91,181,0.3); /* Glow with pink color */
+      border: 2px solid var(--pink); /* Colorful border on hover */
+    }
+    .gallery-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease; /* Smooth image zoom */
+    }
+    .gallery-card:hover img {
+      transform: scale(1.05);
+    }
+    .gallery-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(155,93,229,0.8), rgba(241,91,181,0.8)); /* Gradient overlay with site colors */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .gallery-card:hover .gallery-overlay {
+      opacity: 1;
+    }
+    .gallery-caption {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      font-family: 'Montserrat', sans-serif; /* Bold font for captions */
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+    .gallery-quote {
+      font-size: 1rem;
+      font-style: italic;
+      max-width: 80%;
+      font-family: 'Open Sans', sans-serif; /* Consistent quote font */
+      text-align: center;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    }
+
+    /* About Us Section - Improved Background */
+    .about-section {
+      background: linear-gradient(135deg, #fce4ec 0%, #e8f4fd 100%); /* Warm, empowering gradient matching stories */
+    }
+    .about-section .section-title,
+    .about-section h3,
+    .about-section h4,
+    .about-section p {
+      font-family: 'Montserrat', sans-serif;
+      color: #34495e;
+    }
+    .about-section .section-title {
+      font-weight: 700;
+    }
+    .about-section p {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 3rem;
+      font-size: 1.1rem;
+    }
+    .about-teaser-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .about-teaser-card {
+      position: relative;
+      cursor: pointer;
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease; /* Added shadow transition */
+      background: #222;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      height: 280px;
+      animation: fadeInUp 0.8s ease-out; /* Added micro-animation */
+    }
+    .about-teaser-card:hover,
+    .about-teaser-card:focus {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4); /* Enhanced hover shadow */
+    }
+    .about-teaser-card img {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(1.0);
+      transition: filter 0.3s ease;
+      z-index: 1;
+    }
+    .about-teaser-card:hover img,
+    .about-teaser-card:focus img {
+      filter: brightness(0.9); /* Subtle dim on hover */
+    }
+    .about-teaser-overlay {
+      position: relative;
+      z-index: 2;
+      padding: 1rem;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .about-teaser-overlay h3 {
+      margin: 0 0 0.2rem 0;
+      font-size: 1.1rem;
+      color: var(--pink); /* Accent with site secondary */
+    }
+    .about-teaser-overlay h4 {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+
+    /* CTA Section (Unchanged) */
+    .cta-section {
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      color: #fff;
+      text-align: center;
+      padding: 80px 20px;
+      border-radius: 30px 30px 0 0;
+      box-shadow: 0 -5px 20px rgba(142, 45, 226, 0.3);
+      opacity: 1;
+      transform: translateY(0);
+      transition: all 0.8s ease-out;
+    }
+    .cta-section .cta-title,
+    .cta-section p,
+    .cta-section .cta-input {
+      font-family: 'Roboto', sans-serif;
+    }
+    .cta-section .cta-title {
+      font-weight: 700;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      animation: titleSlide 1s ease-out;
+    }
+    @keyframes titleSlide {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .cta-section p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+    .cta-form {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .cta-input {
+      padding: 0.8rem 1rem;
+      border: none;
+      border-radius: 40px;
+      min-width: 250px;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--dark);
+    }
+    .cta-input::placeholder {
+      color: #999;
+    }
+    .cta-btn.primary {
+      padding: 0.8rem 2rem;
+      background: linear-gradient(45deg, var(--pink), var(--purple));
+      color: #fff;
+      border-radius: 40px;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      font-family: 'Roboto', sans-serif;
+    }
+    .cta-btn.primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(241, 91, 181, 0.4);
+    }
+
+    /* Footer (Unchanged) */
+    .footer {
+      background: #2c3e50;
+      color: #ecf0f1;
+      text-align: center;
+      padding: 1.5rem;
+    }
+    .footer p {
+      font-family: 'Open Sans', sans-serif;
+    }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .social-links a {
+      display: inline-block;
+           display: inline-block;
+      transition: transform 0.3s ease;
+    }
+    .social-links img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      filter: brightness(1.2);
+    }
+    .social-links a:hover img {
+      transform: scale(1.1);
+    }
+
+    /* Modal styles (Unchanged) */
+    .modal {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 2000;
+    }
+    .modal[aria-hidden="false"] {
+      display: flex;
+    }
+    .modal-content {
+      background: #222;
+      border-radius: 1rem;
+      max-width: 500px;
+      width: 100%;
+      padding: 2rem;
+      color: #fff;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: transparent;
+      border: none;
+      font-size: 2rem;
+      color: #fff;
+      cursor: pointer;
+      line-height: 1;
+      transition: color 0.3s ease;
+    }
+    .modal-close:hover {
+      color: var(--pink);
+    }
+    .modal-content h3 {
+      margin-top: 0;
+      color: var(--pink);
+    }
+    .modal-content h4 {
+      margin-top: 0.2rem;
+      font-weight: normal;
+      color: #ccc;
+    }
+    .modal-content .quote {
+      font-style: italic;
+      margin: 1rem 0;
+      color: #aaa;
+    }
+    #modal-img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 1rem;
+      margin-bottom: 1rem;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Animation keys */
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+    @media(max-width:768px){
+      .student-quotes{grid-template-columns:1fr;}
+      .about-teaser-grid{grid-template-columns:1fr;}
+      .hero-title{font-size:2.5rem;}
+      .nav-menu{gap:1rem;}
+      .cta-form {
+        flex-direction: column;
+        align-items: center;
+      }
+      .cta-input {
+        min-width: 100%;
+        max-width: 300px;
+      }
+      .cta-title {
+        font-size: 2rem;
+      }
+      .image-section {
+        padding: 0;
+      }
+      .reflection-input-container {
+        flex-direction: column;
+        align-items: center;
+      }
+      .reflection-input {
+        min-width: 100%;
+        max-width: 300px;
+      }
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .video-info {
+        grid-template-columns: 1fr; /* Stack on mobile */
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Nav (Unchanged) -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo"><i class="fas fa-graduation-cap" style="color:#9b5de5;font-size:2rem;"></i><h1>Future Without Limits</h1></div>
+      <ul class="nav-menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#stories">Stories</a></li>
+        <li><a href="#students">Student Voices</a></li>
+        <li><a href="#reflection">Reflection</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#cta">Take Action</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero (Unchanged HTML) -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Future Without Limits</h1>
+      <p class="hero-slogan">"Dreams don’t choose gender—you choose them."</p>
+      <div class="hero-buttons">
+        <button class="cta-btn primary">Join the Movement</button>
+        <button class="cta-btn secondary">Learn More</button>
+      </div>
+    </div>
+    <div class="hero-bg"></div>
+  </section>
+
+  <!-- Image Section (Unchanged) -->
+  <section class="image-section">
+    <div class="image-container">
+      <img src="goodashell.png" alt="Campaign visual" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- 1. Introduction Section (Unchanged) -->
+  <section id="introduction" class="section introduction-section">
+    <div class="section-container">
+      <h2 class="section-title">Welcome to a World Without Limits</h2>
+      <p>
+        In a society where dreams are often confined by outdated stereotypes, we stand as a beacon of change. 
+        Future Without Limits is dedicated to shattering gender barriers in career choices, empowering every individual 
+        to pursue their true passions. Join us in redefining possibilities and building a future where talent, not tradition, defines success.
+      </p>
+      <div class="intro-icons">
+        <div class="intro-icon">
+          <i class="fas fa-users"></i>
+          <p>Empower All</p>
+        </div>
+        <div class="intro-icon">
+          <i class="fas fa-chain"></i>
+          <p>Break Barriers</p>
+        </div>
+        <div class="intro-icon">
+          <i class="fas fa-rocket"></i>
+          <p>Launch Dreams</p>
+        </div>
+        <div class="intro-icon">
+          <i class="fas fa-globe"></i>
+          <p>Global Impact</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Story Section – “I Chose My Path” (Unchanged HTML, but fonts aligned in CSS) -->
+  <section id="stories" class="section">
+    <div class="section-container">
+      <h4 class="section-title">I Chose My Path</h4>
+      <h2 class="lead">Real stories of breaking free from expectations.</h2>
+      <div class="story-teaser-grid" aria-live="polite">
+        <div class="story-teaser-card" role="button" tabindex="0" data-name="Hidilyn Diaz" data-role="Olympic Weightlifter" data-quote="It’s okay to be strong. Don’t be afraid to show what women can do." data-info="When Hidilyn Diaz first picked up a barbell, people told her weightlifting wasn’t for women. They said it was too heavy, too rough, too unfeminine. But she lifted anyway. From using makeshift barbells made of concrete in Zamboanga to training tirelessly on the world stage, Hidilyn refused to let gender define her strength. Her journey was never easy—marked by defeats, doubts, and the weight of expectations. Yet, every time she stood back up, she carried more than just the barbell—she carried the dreams of every Filipino who was ever told, “You can’t.” In 2021, she made history by winning the Philippines’ first-ever Olympic gold medal, proving that greatness knows no gender. Today, Hidilyn Diaz continues to inspire countless men and women to rise above stereotypes and believe in themselves. Her story reminds us that strength is not about muscles—it’s about courage.">
+          <img src="weightlifter.jpg" alt="Software Engineer" loading="lazy" onerror="fallbackImage(this,'Coder')">
+          <div class="story-teaser-overlay"><h3>Hidilyn Diaz</h3><p>Female Olympic Weightlifter</p></div>
+        </div>
+        <div class="story-teaser-card" role="button" tabindex="0" data-name="Ada Lovelace" data-role="First Computer Programmer" data-quote="That brain of mine is something more than merely mortal; as time will show." data-info="In the 1800s, when women were expected to stay silent in drawing rooms instead of speaking in lecture halls, Ada Lovelace chose to dream differently. She was fascinated by numbers, logic, and the possibilities of machines. While most people saw Charles Babbage’s “Analytical Engine” as a complex calculator, Ada saw something more — she imagined a future where machines could create music, art, and ideas through computation. Despite living in an era that told women science wasn’t for them, she studied mathematics passionately. Her notes on Babbage’s machine became the world’s first published computer program, earning her the title “The First Computer Programmer.” Ada Lovelace’s story reminds us that innovation has no gender, and that imagination can change the world — even when the world isn’t ready for it.">
+          <img src="computer.jpg" alt="Construction Architect" loading="lazy" onerror="fallbackImage(this,'Builder')">
+          <div class="story-teaser-overlay"><h3>Ada Lovelace</h3><p>First Computer Programmer</p></div>
+        </div>
+        <div class="story-teaser-card" role="button" tabindex="0" data-name="Carlos Yulo" data-role="Gymnast" data-quote="You don’t have to fit in. You just have to give everything for what you love." data-info="When Carlos Yulo first entered the world of gymnastics, many people saw it as a sport made for women—graceful, artistic, and delicate. But for Carlos, it wasn’t about how the sport looked—it was about what it made him feel: free, powerful, and alive. Growing up in Manila, he faced the usual expectations that boys should play basketball or boxing. But he followed what truly inspired him, even when others questioned his choice. He trained day and night, leaving his home at a young age to pursue his dream in Japan. Every routine, every fall, every comeback became proof that determination knows no gender. In 2019, Carlos made history as the first Filipino male gymnast to win gold at the World Artistic Gymnastics Championships. That victory opened the doors to the Olympic stage, where he proudly represented the Philippines in Tokyo 2020 and Paris 2024. Though his Olympic journey had its highs and challenges, Carlos never gave up. He proved that success isn’t measured only by medals—it’s measured by courage, resilience, and passion. With every routine, he continues to inspire young Filipinos to chase their dreams, no matter how unconventional they may seem. Today, Carlos Yulo reminds us that strength isn’t always loud or bulky—it can be graceful, balanced, and fearless. 💬 'You don’t have to fit in. You just have to give everything for what you love.' — Carlos Yulo">
+          <img src="gymnast.jpg" alt="Carlos Yulo" loading="lazy" onerror="fallbackImage(this,'Carlos')">
+          <div class="story-teaser-overlay"><h3>Carlos Yulo</h3><p>Male Gymnast</p></div>
+        </div>
+        <div class="story-teaser-card" role="button" tabindex="0" data-name="Christian Dior" data-role="Fashion Designer" data-quote="I think of my work as ephemeral architecture, dedicated to the beauty of the female body." data-info="When people think of fashion, they often imagine women designing gowns for women. But in post-war France, a man named Christian Dior changed that idea forever. In 1947, Dior introduced the world to his “New Look” — a revolutionary style that celebrated femininity, elegance, and grace. His designs featured soft silhouettes, cinched waists, and flowing skirts — a direct contrast to the masculine, boxy fashion of the time. Many were surprised that a man could understand and express women’s beauty so profoundly But Dior believed that fashion was not about gender — it was about vision, creativity, and emotion. Through his art, he reminded the world that design has no gender boundaries. His name became a global symbol of style, proving that men can celebrate femininity without losing their identity — and that beauty belongs to everyone who dares to create it.">
+          <img src="designer.jpg" alt="Chef" loading="lazy" onerror="fallbackImage(this,'Chef')">
+          <div class="story-teaser-overlay"><h3>Christian Dior</h3><p>Fashion Designer</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Statistics Section (Unchanged) -->
+  <section id="statistics" class="section statistics-section">
+    <div class="section-container">
+      <h2 class="section-title">📊 Supporting Statistics</h2>
+      <div class="stats-container">
+        <div class="stat-item">
+          <div class="stat-number">35%</div>
+          <p>Only 35% of STEM students in higher education worldwide are women (UNESCO, 2022).</p>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">Nursing & Teaching</div>
+          <p>Female-dominated in the Philippines, while engineering and IT are male-dominated (PSA, 2021).</p>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">$12 Trillion</div>
+          <p>Closing gender gaps could boost the global economy annually (WEF, 2023).</p>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">70%</div>
+          <p>Of young people still believe in career stereotypes (Plan International, 2020).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Video Section – “Beyond Stereotypes” (Added Video Info) -->
+  <section id="video" class="section video-section">
+    <div class="section-container">
+      <h2 class="section-title">Beyond Stereotypes</h2>
+      <p style="color: #fff; max-width: 800px; margin: 0 auto 2rem; font-size: 1.1rem;">
+        Watch real stories and insights that challenge traditional views on careers and gender.
+      </p>
+      <div class="video-container">
+        <video src="gender.mp4" controls poster="video-poster.jpg" loading="lazy">
+        </video>
+      </div>
+      <!-- New Video Info Section -->
+      <div class="video-info">
+        <div class="video-info-card">
+          <h3>Video Description</h3>
+          <p>This powerful video showcases real-life journeys of individuals who defied gender stereotypes in their professional paths, highlighting the importance of equal opportunities for all.</p>
+        </div>
+        <div class="video-info-card">
+          <h3>Key Insights</h3>
+          <p>Discover how societal expectations limit dreams and learn practical steps to empower the next generation to choose careers based on passion, not prejudice.</p>
+        </div>
+        <div class="video-info-card">
+          <h3>Impact Stats</h3>
+          <p>Over 70% of youth face career biases—watch and be part of the change that could add $12 trillion to the global economy by closing gender gaps.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Students Voices Section (Unchanged HTML) -->
+  <section id="students" class="section students-section">
+    <div class="section-container">
+      <h2 class="section-title">🎓 Student Voices</h2>
+
+      <div class="student-navigation">
+        <button id="prev-btn" disabled>Previous</button>
+        <button id="next-btn">Next</button>
+      </div>
+
+      <div class="student-quotes">
+        <!-- Message 1: Martin Ronnie Ronquillo Jr. -->
+        <div class="student-card">
+          <div class="student-info">
+            <div class="student-avatar">
+              <img src="tin.jpg" alt="Martin Ronnie Ronquillo Jr." loading="lazy">
+            </div>
+            <div class="student-details">
+              <h3>Martin Ronnie Ronquillo Jr.</h3>
+              <p>Aspiring Teacher</p>
+            </div>
+          </div>
+          <p class="student-quote">"I've always wanted to become a Teacher since then. Because I believe that teaching is a noble career that allows me to inspire, guide, and empower our youth of tomorrow, and I think that I will truly enjoy educating and yapping in front of my future students and taking this path would be very fulfilling. For me, gender should never be a barrier in pursuing one's dreams. Everyone deserves an opportunity to become who they want to be regardless of their gender and social status. What truly matters the most is your passion, dedication, and willingness to serve through education."</p>
+        </div>
+        <!-- Message 2: Newell Raven Andamon-Galindo -->
+        <div class="student-card">
+          <div class="student-info">
+            <div class="student-avatar">
+              <img src="mami7.jpg" alt="Newell Raven Andamon-Galindo" loading="lazy">
+            </div>
+            <div class="student-details">
+              <h3>Newell Raven Andamon-Galindo</h3>
+              <p>Aspiring Professor</p>
+            </div>
+          </div>
+          <p class="student-quote">"My dream profession is to become a professor. I don't think my gender would create challenges or barriers in achieving that career because I believe that in this profession, everyone has equal opportunities to succeed."</p>
+        </div>
+        <!-- Message 3: Leistyn Cole Talipan -->
+        <div class="student-card">
+          <div class="student-info">
+            <div class="student-avatar">
+              <img src="mami5.jpg" alt="Leistyn Cole Talipan" loading="lazy">
+            </div>
+            <div class="student-details">
+              <h3>Leistyn Cole Talipan</h3>
+              <p>Aspiring Doctor</p>
+            </div>
+          </div>
+          <p class="student-quote">"My dream profession is to become a successful doctor and I think that being a female can sometimes bring challenges, like people underestimating my abilities or expecting me to take on more family responsibilities. But I believe that with hard work, determination, and support, I can overcome these barriers and achieve my goal."</p>
+        </div>
+        <!-- Message 4: Jessa O.Santosidad -->
+        <div class="student-card">
+          <div class="student-info">
+            <div class="student-avatar">
+              <img src="mami3.jpg" alt="Jessa O. Santosidad" loading="lazy">
+            </div>
+            <div class="student-details">
+              <h3>Jessa O. Santosidad</h3>
+              <p>Aspiring Nurse</p>
+            </div>
+          </div>
+          <p class="student-quote">"My dream profession is to become a nurse because I want to care for others and make a difference in people's lives. I know this career will require compassion, patience, and strong dedication. Some may think nursing is only for women, but I believe both men and women can be equally capable of providing quality care. With determination and hard work, I am confident that I can achieve my goal of becoming a nurse."</p>
+        </div>
+        <!-- Message 5: Vennese Cassandra -->
+        <div class="student-card">
+          <div class="student-info">
+            <div class="student-avatar">
+              <img src="missu.jpg" alt="Vennese Cassandra" loading="lazy">
+            </div>
+            <div class="student-details">
+              <h3>Vennese Cassandra</h3>
+              <p>Aspiring Registered Nurse</p>
+            </div>
+          </div>
+          <p class="student-quote">"My dream profession would be being a registered nurse. I would love to work in hospitals, helping everyone that needs help. My gender won't create challenges or barriers in achieving that career. Many women that work as a nurse have been successful. I can be a registered nurse even if I am a woman. Because i personally believe that there is no profession that requires only one gender."</p>
+        </div>
+        <!-- Message 6: Sophia Bella A. Barnedo -->
+        <div class="student-card">
+          <div class="student-info">
+            <div class="student-avatar">
+              <img src="mami8.jpg" alt="Sophia Bella A. Barnedo" loading="lazy">
+            </div>
+            <div class="student-details">
+              <h3>Sophia Bella A. Barnedo</h3>
+              <p>Aspiring Chef</p>
+            </div>
+          </div>
+          <p class="student-quote">"My dream profession is to become a chef, and I believe that a person's gender is not a barrier because our industry is changing and a person's success is now based solely on skill and talent, not on who or what you are."</p>
+        </div>
+        <!-- Message 7: Krizzia Alpas -->
+        <div class="student-card">
+          <div class="student-info">
+            <div class="student-avatar">
+              <img src="rc.jpg" alt="Krizzia Alpas" loading="lazy">
+            </div>
+            <div class="student-details">
+              <h3>Rc Cola</h3>
+              <p>Pediatrician</p>
+            </div>
+          </div>
+          <p class="student-quote">"My dream profession is to become a pediatrician because I really love working with children and want to help them grow up healthy and strong. I know gender can sometimes bring challenges, like being underestimated or expected to fit into certain roles, but I believe passion and hard work matter so much more than that. As long as you stay dedicated, you can achieve your dreams no matter what."</p>
+        </div>
+        <!-- Message 8: Ariane Vyness S. Simbre -->
+        <div class="student-card">
+          <div class="student-info">
+            <div class="student-avatar">
+              <img src="mami6.jpg" alt="Ariane Vyness S. Simbre" loading="lazy">
+            </div>
+            <div class="student-details">
+              <h3>Ariane Vyness S. Simbre</h3>
+              <p>Aspiring Police Officer</p>
+            </div>
+          </div>
+          <p class="student-quote">"My dream profession is to become a Police. I believe that hard work and determination, I can overcome any challenges and achieve success. Gender should not be a barrier in pursuing my dream profession. And I'm confident that my skills, passion, and commitment to serving the community will enable me to excel in this role, regardless of gender."</p>
+        </div>
+        <!-- Message 9: Psylene Akila Gua-an -->
+        <div class="student-card">
+          <div class="student-info">
+            <div class="student-avatar">
+              <img src="mami4.jpg" alt="Psylene Akila Gua-an" loading="lazy">
+            </div>
+            <div class="student-details">
+              <h3>Psylene Akila Gua-an</h3>
+              <p>Aspiring Lawyer</p>
+            </div>
+          </div>
+          <p class="student-quote">"I wish to become a lawyer someday. I do agree that my gender could create challenges or barriers in achieving that career. The profession of law has long been seen as a 'male-dominated' field, and us women often face stereotypes that lead us to question our capacity, authority, and even the ability to face pressure. I firmly believe that these stereotypes can be served as motivators to prove that one's ability to work, their dedication, and competence matter more than gender. If someone can argue their way to justice regardless of who they are, then I believe women can do the same."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Reflection Section – “What Do You Believe?” (Unchanged) -->
+  <section id="reflection" class="section reflection-section">
+    <div class="section-container">
+      <h2 class="section-title">What Do You Believe?</h2>
+      <p class="reflection-prompt">If you could be anything without fear of judgment, what would you be?</p>
+      <div class="reflection-input-container">
+        <input type="text" id="dream-input" class="reflection-input" placeholder="Share your dream anonymously..." maxlength="100">
+        <button id="add-dream" class="reflection-btn">Add to Wall</button>
+      </div>
+      <div id="wall-of-dreams" class="wall-of-dreams">
+        <!-- Initial 5 Anonymous Messages as Sticky Notes -->
+        <div class="sticky-note" style="left: 5%; top: 10%;">An astronaut exploring stars</div>
+        <div class="sticky-note" style="right: 30%; top: 70%;">An astronaut exploring stars</div>
+        <div class="sticky-note" style="left: 20%; top: 30%;">A chef creating magic in the kitchen</div>
+        <div class="sticky-note" style="right: 8%; top: 40%;">A teacher changing lives</div>
+        <div class="sticky-note" style="left: 25%; top: 50%;">An engineer building the future</div>        
+        <div class="sticky-note" style="right: 21%; top: 32%;">A dancer expressing freedom</div>
+        <div class="sticky-note" style="left: 35%; top: 70%;">A dancer expressing freedom</div>
+        <div class="sticky-note" style="right: 40%; top: 27%;">A dancer expressing freedom</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. “Break the Label” Gallery (Unchanged HTML) -->
+  <section id="gallery" class="section gallery-section">
+    <div class="section-container">
+      <h2 class="section-title">Break the Label</h2>
+      <p style="text-align:center; max-width: 800px; margin: 0 auto 2rem;">Celebrating diverse paths without stereotypes.</p>
+      <div class="gallery-grid">
+        <div class="gallery-card">
+          <img src="fashionde1.jpg" alt="He designs" loading="lazy" onerror="this.src='https://via.placeholder.com/300x300?text=Designer'">
+          <div class="gallery-overlay">
+            <div class="gallery-caption">He designs.</div>
+            <div class="gallery-quote">"Creativity has no gender—it's about vision and innovation."</div>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="builder.jpg" alt="She builds" loading="lazy" onerror="this.src='https://via.placeholder.com/300x300?text=Builder'">
+          <div class="gallery-overlay">
+            <div class="gallery-caption">She builds.</div>
+            <div class="gallery-quote">"Strength is in the blueprint, not the builder."</div>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="teach.jpg" alt="They lead" loading="lazy" onerror="this.src='https://via.placeholder.com/300x300?text=Leader'">
+          <div class="gallery-overlay">
+            <div class="gallery-caption">They lead.</div>
+            <div class="gallery-quote">"Leadership is collective—everyone has a voice."</div>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="innov.jpg" alt="We innovate" loading="lazy" onerror="this.src='https://via.placeholder.com/300x300?text=Innovator'">
+          <div class="gallery-overlay">
+            <div class="gallery-caption">We innovate.</div>
+            <div class="gallery-quote">"Ideas break barriers; together, we redefine them."</div>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="lami.jpg" alt="She codes" loading="lazy" onerror="this.src='https://via.placeholder.com/300x300?text=Coder'">
+          <div class="gallery-overlay">
+            <div class="gallery-caption">She codes.</div>
+            <div class="gallery-quote">"Algorithms don't discriminate—code does the talking."</div>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="cebu.jpg" alt="He nurtures" loading="lazy" onerror="this.src='https://via.placeholder.com/300x300?text=Nurturer'">
+          <div class="gallery-overlay">
+            <div class="gallery-caption">He nurtures.</div>
+            <div class="gallery-quote">"Caregiving is a strength, not a stereotype."</div>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="loving.jpg" alt="They create" loading="lazy" onerror="this.src='https://via.placeholder.com/300x300?text=Creator'">
+          <div class="gallery-overlay">
+            <div class="gallery-caption">They create.</div>
+            <div class="gallery-quote">"Art flows from passion, beyond any label."</div>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="teach.jpg" alt="We explore" loading="lazy" onerror="this.src='https://via.placeholder.com/300x300?text=Explorer'">
+          <div class="gallery-overlay">
+            <div class="gallery-caption">We explore.</div>
+            <div class="gallery-quote">"Discovery is for everyone who dares to dream."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Objectives Section (Unchanged HTML) -->
+  <section id="objectives" class="section objectives-section">
+    <div class="section-container">
+      <h2 class="section-title">🎯 Objectives</h2>
+      <div class="objectives-grid">
+        <div class="objective-card">
+          <div class="card-icon"><i class="fas fa-lightbulb"></i></div>
+          <h3>Inspire Dreams</h3>
+          <p>To inspire students to dream of careers without gender restrictions.</p>
+        </div>
+        <div class="objective-card">
+          <div class="card-icon"><i class="fas fa-bullhorn"></i></div>
+          <h3>Raise Awareness</h3>
+          <p>To raise awareness about how gender stereotypes affect career choices.</p>
+        </div>
+        <div class="objective-card">
+          <div class="card-icon"><i class="fas fa-hands-helping"></i></div>
+          <h3>Provide Resources</h3>
+          <p>To provide students with role models and resources for pursuing non-traditional careers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. About Us Section (Unchanged HTML) -->
+  <section id="about" class="section about-section" aria-label="About Us">
+    <div class="section-container">
+      <h2 class="section-title">About Us</h2>
+      <p>
+        We are a global movement committed to empowering individuals and communities
+        to break down gender barriers. Through education, advocacy, and collaboration,
+        we aim to create a brighter, limitless future.
+      </p>
+      <div class="about-teaser-grid">
+        <div class="about-teaser-card" tabindex="0" data-name="Roran Miles T. Guden" data-role="Developer, UI Designer" data-quote="Empowering voices for change." data-info="Gmail: gudenroranmiles@gmail.com">
+          <img src="guden.png" alt="Roran Miles T. Guden" loading="lazy">
+          <div class="about-teaser-overlay">
+            <h3>Roran Miles T. Guden</h3>
+            <h4>Developer, UI Designer</h4>
+          </div>
+        </div>
+
+        <div class="about-teaser-card" tabindex="0" data-name="Cashley E. Delos Santos" data-role="Graphic Designer" data-quote="Bridging gaps with technology." data-info="Gmail: cashleydelossantos@gmail.com">
+          <img src="delos_santos.png" alt="Cashley E. Delos Santos" loading="lazy">
+          <div class="about-teaser-overlay">
+            <h3>Cashley E. Delos Santos</h3>
+            <h4>Graphic Designer</h4>
+          </div>
+        </div>
+
+        <div class="about-teaser-card" tabindex="0" data-name="Eunarah Nicole D. Cuizon" data-role="Education Specialist" data-quote="Gender equality means giving everyone the same chances, no matter who they are it’s fairness, not favor." data-info="Gmail: eunarahcuizon@gmail.com">
+          <img src="cuizon.png" alt="Eunarah Nicole C. Go" loading="lazy">
+          <div class="about-teaser-overlay">
+            <h3>Eunarah Nicole Cuizon</h3>
+            <h4>Education Specialist</h4>
+          </div>
+        </div>
+
+        <div class="about-teaser-card" tabindex="0" data-name="Earl Ximon B. Navarro" data-role="Copywriter" data-quote="Gender equality is not only a fundamental human right, but a necessary foundation for a peaceful, prosperous and sustainable world." data-info="Gmail: Ximonnavarro@gmail.com">
+          <img src="navarro.png" alt="Earl Ximon B. Navarro" loading="lazy">
+          <div class="about-teaser-overlay">
+            <h3>Earl Ximon B. Navarro</h3>
+            <h4>Copywriter</h4>
+          </div>
+        </div>
+
+        <div class="about-teaser-card" tabindex="0" data-name="Yjee M. Yangyang" data-role="Information Curator" data-quote="Promoting gender equality for a better quality" data-info="Gmail: yjeey219@gmail.com">
+          <img src="yangyang.png" alt="Yjee M. Yangyang" loading="lazy">
+          <div class="about-teaser-overlay">
+            <h3>Yjee M. Yangyang</h3>
+            <h4>Information Curator</h4>
+          </div>
+        </div>
+
+        <div class="about-teaser-card" tabindex="0" data-name="Alrey John V. Dela Torre" data-role="Lead Researcher" data-quote="Crack the Enigma; Stop the Stigma" data-info="Gmail: alreyjohndelatorre0@gmail.com">
+          <img src="dela_torre.png" alt="Alrey John V. Dela Torre" loading="lazy">
+          <div class="about-teaser-overlay">
+            <h3>Alrey John V. Dela Torre</h3>
+            <h4>Lead Researcher</h4>
+          </div>
+        </div>
+
+        <div class="about-teaser-card" tabindex="0" data-name="Ma. Marra Moreca G. Tahil" data-role="Content Strategist" data-quote="Equality is not a destination; it’s a journey" data-info="Gmail: mamarramoreca@gmail.com">
+          <img src="tahil.png" alt="Ma. Marra Moreca G. Tahil" loading="lazy">
+          <div class="about-teaser-overlay">
+            <h3>Ma. Marra Moreca G. Tahil</h3>
+            <h4>Content Strategist</h4>
+          </div>
+        </div>
+
+        <div class="about-teaser-card" tabindex="0" data-name="Aiesha Reyn D. Celestino" data-role="Resource Compiler" data-quote="Labels aside, We are all unique, We are all valid" data-info="Gmail: aieshacelestino4@gmail.com ">
+          <img src="celestino.png" alt="Aiesha Reyn D. Celestino" loading="lazy">
+          <div class="about-teaser-overlay">
+            <h3>Aiesha Reyn D. Celestino</h3>
+            <h4>Resource Compiler</h4>
+          </div>
+        </div>
+
+        <div class="about-teaser-card" tabindex="0" data-name="Ayesha Zairah Muring" data-role="Interview Coordinator" data-quote="Fairness has no gender" data-info="Gmail: Ayeshamuring62@gmail.com">
+          <img src="muring.png" alt="Ayesha Zairah Muring" loading="lazy">
+          <div class="about-teaser-overlay">
+            <h3>Ayesha Zairah Muring</h3>
+            <h4>Interview Coordinator</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Popup (for About Us and Story Popups) -->
+  <div id="teaser-modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <div class="modal-content" role="document">
+      <button class="modal-close" aria-label="Close modal">&times;</button>
+      <img id="modal-img" src="" alt="" />
+            <h3 id="modal-title"></h3>
+      <h4 id="modal-role"></h4>
+      <p id="modal-quote" class="quote"></p>
+      <p id="modal-desc"></p>
+    </div>
+  </div>
+
+  <!-- 10. Call to Action (Unchanged) -->
+  <section id="cta" class="cta-section">
+    <div class="section-container">
+      <h2 class="cta-title">Join the Movement for Change</h2>
+      <p>Be part of the generation that breaks down gender barriers in career choices.</p>
+      <div class="cta-form">
+        <input
+          type="email"
+          class="cta-input"
+          placeholder="Your email address"
+          aria-label="Email address"
+        />
+        <button class="cta-btn primary">Get Involved</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Footer (Unchanged) -->
+  <footer class="footer">
+    <div class="social-links">
+      <a
+        href="https://web.facebook.com/rordinaury"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Facebook"
+      >
+        <img src="fb.png" alt="Facebook Icon" loading="lazy" />
+      </a>
+      <a
+        href="https://twitter.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Twitter"
+      >
+        <img src="x.webp" alt="Twitter Icon" loading="lazy" />
+      </a>
+      <a
+        href="https://www.instagram.com/rordinaury/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram"
+      >
+        <img src="ig.jpg" alt="Instagram Icon" loading="lazy" />
+      </a>
+      <a
+        href="https://linkedin.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LinkedIn"
+      >
+        <img src="linkedin.png" alt="LinkedIn Icon" loading="lazy" />
+      </a>
+    </div>
+    <p>&copy; 2025 Future Without Limits Campaign. Empowering dreams for all.</p>
+  </footer>
+
+  <script>
+    // Fallback image function for teasers
+    function fallbackImage(img, label) {
+      img.src = `https://via.placeholder.com/300x220?text=${label}`;
+      img.alt = `${label} (Image not available)`;
+    }
+
+    // Previous and Next button functionality for student cards (2 cards per view)
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const cards = document.querySelectorAll('.student-card');
+    let currentIndex = 0;
+    const cardsPerView = 2;
+    const totalCards = cards.length;
+
+    function showCards(startIndex) {
+      cards.forEach((card, index) => {
+        card.classList.remove('active');
+        if (index >= startIndex && index < startIndex + cardsPerView) {
+          card.classList.add('active');
+        }
+      });
+      
+      prevBtn.disabled = (startIndex === 0);
+      nextBtn.disabled = (startIndex + cardsPerView >= totalCards);
+      
+      nextBtn.textContent = nextBtn.disabled ? 'End' : 'Next';
+    }
+
+    nextBtn.addEventListener('click', () => {
+      if (currentIndex + cardsPerView < totalCards) {
+        currentIndex += cardsPerView;
+        showCards(currentIndex);
+      }
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex -= cardsPerView;
+        showCards(currentIndex);
+      }
+    });
+
+    showCards(0);
+
+    // Smooth scrolling for navigation
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+          const targetEl = document.querySelector(targetId);
+          if (targetEl) {
+            window.scrollTo({ top: targetEl.offsetTop - 80, behavior: 'smooth' });
+          }
+        });
+      });
+    });
+
+    // Modal functionality for About Us and Story teaser cards
+    const teaserCards = document.querySelectorAll('.about-teaser-card, .story-teaser-card');
+    const modal = document.getElementById('teaser-modal');
+    const modalTitle = modal.querySelector('#modal-title');
+    const modalRole = modal.querySelector('#modal-role');
+    const modalQuote = modal.querySelector('#modal-quote');
+    const modalDesc = modal.querySelector('#modal-desc');
+    const modalImg = modal.querySelector('#modal-img');
+    const modalCloseBtn = modal.querySelector('.modal-close');
+
+    function openModal(card) {
+      modalTitle.textContent = card.dataset.name;
+      modalRole.textContent = card.dataset.role;
+      modalQuote.textContent = card.dataset.quote;
+      modalDesc.textContent = card.dataset.info;
+
+      const img = card.querySelector('img');
+      if (img) {
+        modalImg.src = img.src;
+        modalImg.alt = img.alt || card.dataset.name;
+        modalImg.style.display = 'block';
+      } else {
+        modalImg.style.display = 'none';
+      }
+
+      modal.setAttribute('aria-hidden', 'false');
+      modal.style.display = 'flex';
+      modalCloseBtn.focus();
+    }
+
+    function closeModal() {
+      modal.setAttribute('aria-hidden', 'true');
+      modal.style.display = 'none';
+    }
+
+    teaserCards.forEach(card => {
+      card.addEventListener('click', () => openModal(card));
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openModal(card);
+        }
+      });
+    });
+
+    modalCloseBtn.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', e => {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modal.getAttribute('aria-hidden') === 'false') {
+        closeModal();
+      }
+    });
+
+    // Reflection Section - Add Dream to Wall
+    const dreamInput = document.getElementById('dream-input');
+    const addDreamBtn = document.getElementById('add-dream');
+    const wallOfDreams = document.getElementById('wall-of-dreams');
+
+    let dreamCount = 0;
+
+    addDreamBtn.addEventListener('click', () => {
+      const dreamText = dreamInput.value.trim();
+      if (dreamText) {
+        const stickyNote = document.createElement('div');
+        stickyNote.className = 'sticky-note';
+        stickyNote.textContent = dreamText;
+        stickyNote.style.left = Math.random() * (wallOfDreams.offsetWidth - 150) + 'px';
+        stickyNote.style.top = Math.random() * (wallOfDreams.offsetHeight - 100) + 'px';
+        stickyNote.style.animationDelay = Math.random() * 6 + 's';
+        wallOfDreams.appendChild(stickyNote);
+        dreamInput.value = '';
+        dreamCount++;
+        if (dreamCount > 20) { // Limit number of notes
+          wallOfDreams.innerHTML = '';
+          dreamCount = 0;
+        }
+      }
+    });
+
+    dreamInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        addDreamBtn.click();
+      }
+    });
+
+    // CTA Form Submission (Basic - can be enhanced with backend)
+    const ctaFormInput = document.querySelector('.cta-input');
+    const ctaBtn = document.querySelector('.cta-btn.primary');
+    ctaBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const email = ctaFormInput.value.trim();
+      if (email) {
+        alert('Thank you for getting involved! We\'ll contact you soon.');
+        ctaFormInput.value = '';
+      } else {
+        alert('Please enter your email address.');
+      }
+    });
+
+    // Hero Buttons Functionality
+    document.querySelectorAll('.hero-buttons .cta-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('primary')) {
+          document.querySelector('#cta').scrollIntoView({ behavior: 'smooth' });
+        } else {
+          document.querySelector('#about').scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Initialize first two student cards on load
+    showCards(0);
+  </script>
+</body>
+</html>
